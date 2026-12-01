@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/spitter.gd" id="1_spitter"]
+[ext_resource type="PackedScene" path="res://scenes/effects/acid.tscn" id="2_acid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/zombie.tscn" id="3_zombie"]
+
+[node name="ZombieSpitter" instance=ExtResource("3_zombie")]
+script = ExtResource("1_spitter")
+max_hp = 35.0
+speed = 48.0
+damage = 0.0
+attack_rate = 1.1
+detect_range = 260.0
+attack_range = 0.0
+acid_scene = ExtResource("2_acid")
+modulate = Color(0.700, 1.000, 0.500, 1.000)
