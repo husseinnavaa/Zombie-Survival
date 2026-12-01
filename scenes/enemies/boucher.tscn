@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/boucher.gd" id="1_zombie"]
+[ext_resource type="PackedScene" path="res://scenes/effects/blood_hit.tscn" id="2_blood_hit"]
+[ext_resource type="PackedScene" path="res://scenes/effects/blood_stain.tscn" id="3_blood_stai"]
+[ext_resource type="PackedScene" path="res://scenes/effects/shockwave.tscn" id="4_shockwave"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4"]
+radius = 17.0
+
+[node name="Boucher" type="CharacterBody2D" groups=["zombies"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_zombie")
+blood_hit_scene = ExtResource("2_blood_hit")
+blood_stain_scene = ExtResource("3_blood_stai")
+shockwave_scene = ExtResource("4_shockwave")
+max_hp = 360.0
+speed = 58.0
+damage = 28.0
+attack_rate = 1.4
+detect_range = 520.0
+attack_range = 46.0
+knock_factor = 0.15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4")
+
+[node name="SightRay" type="RayCast2D" parent="."]
+collision_mask = 1
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Alive" type="Node2D" parent="Visual"]
+
+[node name="Torso" type="Polygon2D" parent="Visual/Alive"]
+color = Color(0.62, 0.58, 0.55, 1.000)
+polygon = PackedVector2Array(-9.5, -15.2, 9.5, -15.2, 9.5, 15.2, -9.5, 15.2)
+
+[node name="ArmLeft" type="Polygon2D" parent="Visual/Alive"]
+color = Color(0.498, 0.604, 0.420, 1.000)
+polygon = PackedVector2Array(3.8, -17.1, 22.8, -17.1, 22.8, -11.4, 3.8, -11.4)
+
+[node name="ArmRight" type="Polygon2D" parent="Visual/Alive"]
+color = Color(0.498, 0.604, 0.420, 1.000)
+polygon = PackedVector2Array(3.8, 11.4, 22.8, 11.4, 22.8, 17.1, 3.8, 17.1)
+
+[node name="Head" type="Polygon2D" parent="Visual/Alive"]
+color = Color(0.498, 0.604, 0.420, 1.000)
+polygon = PackedVector2Array(-7.6, -7.6, 7.6, -7.6, 7.6, 7.6, -7.6, 7.6)
+
+[node name="EyeLeft" type="Polygon2D" parent="Visual/Alive"]
+color = Color(1.000, 0.188, 0.188, 1.000)
+polygon = PackedVector2Array(3.8, -5.7, 7.6, -5.7, 7.6, -1.9, 3.8, -1.9)
+
+[node name="EyeRight" type="Polygon2D" parent="Visual/Alive"]
+color = Color(1.000, 0.188, 0.188, 1.000)
+polygon = PackedVector2Array(3.8, 1.9, 7.6, 1.9, 7.6, 5.7, 3.8, 5.7)
+
+[node name="Dead" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Blood" type="Polygon2D" parent="Visual/Dead"]
+color = Color(0.302, 0.039, 0.051, 0.750)
+polygon = PackedVector2Array(-24.7, -17.1, 24.7, -17.1, 24.7, 17.1, -24.7, 17.1)
+
+[node name="BodyFlat" type="Polygon2D" parent="Visual/Dead"]
+color = Color(0.204, 0.169, 0.141, 1.000)
+polygon = PackedVector2Array(-17.1, -7.6, 17.1, -7.6, 17.1, 7.6, -17.1, 7.6)
+
+[node name="HeadFlat" type="Polygon2D" parent="Visual/Dead"]
+color = Color(0.353, 0.431, 0.294, 1.000)
+polygon = PackedVector2Array(15.2, -5.7, 26.6, -5.7, 26.6, 5.7, 15.2, 5.7)
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 1.1
+one_shot = true
+
+[node name="Cleaver" type="Polygon2D" parent="Visual/Alive"]
+color = Color(0.72, 0.74, 0.78, 1.000)
+polygon = PackedVector2Array(20, 8, 40, 8, 40, 22, 20, 22)
+
+[node name="CleaverEdge" type="Polygon2D" parent="Visual/Alive"]
+color = Color(0.45, 0.06, 0.06, 1.000)
+polygon = PackedVector2Array(38, 8, 40, 8, 40, 22, 38, 22)
