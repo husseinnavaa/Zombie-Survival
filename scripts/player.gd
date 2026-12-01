@@ -78,6 +78,8 @@ var alive := true
 var aim := Vector2.RIGHT
 # Intensité de la secousse de caméra (diminue avec le temps)
 var shake := 0.0
+# Temps restant (en s) pendant lequel l'acide du cracheur ralentit le joueur
+var slow_time := 0.0
 # Texte d'aide d'interaction actuellement affiché
 var hint := ""
 
@@ -163,6 +165,10 @@ func _physics_process(delta: float) -> void:
 	# Recharger ralentit un peu le joueur (-15 %)
 	if not reload_timer.is_stopped():
 		speed *= 0.85
+	# L'acide du cracheur ralentit le joueur de moitié tant que 'slow_time' n'est pas écoulé
+	if slow_time > 0.0:
+		slow_time -= delta
+		speed *= 0.5
 
 	# --- Application du mouvement : move_and_slide gère les collisions avec les murs ---
 	_update_stamina(delta)
@@ -349,6 +355,12 @@ func take_damage(amount: float, _dir: Vector2 = Vector2.ZERO) -> void:
 		died.emit()
 		return
 	health_changed.emit(hp, max_hp)
+
+
+## Ralentit le joueur pendant 'seconds' secondes (acide du cracheur) et affiche un message.
+func apply_slow(seconds: float) -> void:
+	slow_time = maxf(slow_time, seconds)
+	message.emit("Ralenti par l'acide !")
 
 
 ## Déclenche une secousse de caméra ; on garde la plus forte si plusieurs arrivent en même temps.

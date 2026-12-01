@@ -27,6 +27,10 @@ enum State { IDLE, CHASE, ATTACK, DEAD }
 @export var attack_rate := 1.1
 ## Distance de détection du joueur, en pixels (avant les modificateurs de furtivité).
 @export var detect_range := 170.0
+## Distance à laquelle le zombie se met à frapper (le boss frappe de plus loin, le cracheur jamais).
+@export var attack_range := 24.0
+## Multiplicateur du recul reçu quand il est touché (le boss recule moins).
+@export var knock_factor := 1.0
 ## Effet de sang quand le zombie est touché.
 @export var blood_hit_scene: PackedScene
 ## Tache de sang laissée au sol.
@@ -122,12 +126,12 @@ func _physics_process(delta: float) -> void:
 				state = State.CHASE
 			else:
 				move_vel = _wander(delta)
-		# CHASE : court vers le joueur ; passe en ATTACK à moins de 24 px, retourne en IDLE quand l'alerte
+		# CHASE : court vers le joueur ; passe en ATTACK à portée d'attaque, retourne en IDLE quand l'alerte
 		# est finie
 		State.CHASE:
 			if alert_time <= 0.0 or not player.alive:
 				state = State.IDLE
-			elif d < 24.0:
+			elif d < attack_range:
 				state = State.ATTACK
 			else:
 				var target := player.global_position
@@ -138,17 +142,20 @@ func _physics_process(delta: float) -> void:
 				face = face.lerp(dir, 0.25).normalized()
 				move_vel = dir * speed
 		# ATTACK : s'arrête et frappe quand l'attaque est prête ; repasse en CHASE si le joueur s'éloigne
-		# (> 32 px)
+		# (trop loin)
 		State.ATTACK:
 			if not player.alive:
 				state = State.IDLE
-			elif d > 32.0:
+			elif d > attack_range + 8.0:
 				state = State.CHASE
 			else:
 				face = to_p.normalized()
 				if attack_timer.is_stopped():
 					attack_timer.start()
 					player.take_damage(damage)
+
+	# Les zombies spéciaux (cracheur, boss) peuvent modifier leur déplacement ici
+	move_vel = _modify_velocity(move_vel, d, sees, to_p, delta)
 
 	# Évite que les zombies se superposent
 	var sep := Vector2.ZERO
@@ -170,6 +177,12 @@ func _physics_process(delta: float) -> void:
 	# L'animation des bras avance seulement quand le zombie marche
 	if move_vel.length() > 1.0:
 		shamble += delta * speed / 12.0
+
+
+## Point d'extension pour les zombies spéciaux (Spitter, Boucher) : reçoit le déplacement voulu par la
+## machine à états et retourne le déplacement final. Par défaut, ne change rien.
+func _modify_velocity(move_vel: Vector2, _d: float, _sees: bool, _to_p: Vector2, _delta: float) -> Vector2:
+	return move_vel
 
 
 ## Oriente le corps vers la direction du regard et fait osciller les bras (animation simple faite
@@ -219,7 +232,7 @@ func take_damage(amount: float, dir: Vector2 = Vector2.ZERO) -> void:
 		return
 	hp -= amount
 	# Repoussé dans la direction du coup
-	knock = dir.normalized() * 140.0
+	knock = dir.normalized() * 140.0 * knock_factor
 	# Être touché alerte le zombie, même s'il ne voyait pas le joueur
 	alert_time = 6.0
 	if state == State.IDLE:
