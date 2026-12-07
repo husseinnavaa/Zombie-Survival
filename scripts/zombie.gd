@@ -36,6 +36,9 @@ enum State { IDLE, CHASE, ATTACK, DEAD }
 ## Tache de sang laissée au sol.
 @export var blood_stain_scene: PackedScene
 
+# Grosse gerbe de sang à la mort (la même pour tous les zombies)
+const BLOOD_BURST_SCENE := preload("res://scenes/effects/blood_burst.tscn")
+
 # --- État actuel du zombie ---
 var hp := 60.0
 # État courant de la machine à états
@@ -257,6 +260,7 @@ func die() -> void:
 	alive_visual.hide()
 	dead_visual.show()
 	z_index = -5   # le cadavre passe sous les vivants
+	_spawn(BLOOD_BURST_SCENE, global_position, Vector2.RIGHT)
 	_spawn(blood_stain_scene, global_position, Vector2.RIGHT.rotated(randf() * TAU))
 	died.emit(self)
 
