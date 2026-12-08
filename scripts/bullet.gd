@@ -10,6 +10,9 @@ extends Area2D
 ## Durée de vie maximale en secondes (évite que les balles volent à l'infini).
 @export var lifetime := 1.2
 
+# Étincelles affichées quand la balle frappe un mur
+const SPARK_SCENE := preload("res://scenes/effects/spark.tscn")
+
 # Direction du tir : assignée par le joueur au moment de la création
 var direction := Vector2.RIGHT
 
@@ -33,4 +36,14 @@ func _on_body_entered(body: Node2D) -> void:
 	# Les murs n'ont pas de méthode take_damage : ils arrêtent la balle sans être blessés
 	if body.has_method("take_damage"):
 		body.take_damage(damage, direction)
+	else:
+		_spawn_sparks()
 	queue_free()
+
+
+## Crée des étincelles à l'endroit de l'impact, projetées à l'opposé du tir (la balle 'rebondit').
+func _spawn_sparks() -> void:
+	var fx := SPARK_SCENE.instantiate() as Node2D
+	fx.position = position
+	fx.rotation = (-direction).angle()
+	get_parent().add_child.call_deferred(fx)
