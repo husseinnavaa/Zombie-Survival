@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ambient_dust.gd" id="1_ambientdust"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2"]
+light_mode = 1
+
+[node name="AmbientDust" type="CPUParticles2D"]
+z_index = 5
+material = SubResource("CanvasItemMaterial_2")
+amount = 45
+lifetime = 6.0
+preprocess = 6.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(520, 320)
+direction = Vector2(1, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+scale_amount_min = 1.0
+scale_amount_max = 2.2
+color = Color(0.850, 0.850, 0.800, 0.300)
+color_ramp = SubResource("Gradient_1")
+script = ExtResource("1_ambientdust")
