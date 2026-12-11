@@ -16,6 +16,9 @@ const TILE := 32
 # Les 4 directions (droite, gauche, bas, haut) utilisées pour explorer la grille
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
+# Poussière d'ambiance (particules qui suivent le joueur)
+const DUST_SCENE := preload("res://scenes/effects/ambient_dust.tscn")
+
 # Dernier point de sauvegarde. Il est stocké dans le singleton Game (qui survit au rechargement de la
 # scène) ; cette propriété sert de raccourci pour écrire simplement 'saved' dans ce script.
 var saved: Dictionary:
@@ -64,6 +67,7 @@ var dist_timer := 0.0
 func _ready() -> void:
 	# Groupe 'level' : les zombies s'en servent pour retrouver ce script
 	add_to_group("level")
+	add_child(DUST_SCENE.instantiate())
 	# On retrouve le numéro du niveau grâce au chemin de la scène (pratique pour tester avec F6)
 	var index: int = Game.LEVELS.find(scene_file_path)
 	if index >= 0:
