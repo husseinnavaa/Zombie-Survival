@@ -27,6 +27,7 @@ func interact(player: Player) -> void:
 	if used:
 		return
 	if player.has_key:
+		Audio.play("door", -2.0, 0.0)
 		open()
 		player.message.emit("Porte déverrouillée")
 	else:

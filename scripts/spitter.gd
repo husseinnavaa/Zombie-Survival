@@ -45,6 +45,7 @@ func _modify_velocity(move_vel: Vector2, d: float, sees: bool, to_p: Vector2, de
 func _spit(dir: Vector2) -> void:
 	if acid_scene == null:
 		return
+	Audio.play("spit", -4.0)
 	var acid := acid_scene.instantiate() as Acid
 	acid.position = global_position + dir * 14.0
 	acid.direction = dir

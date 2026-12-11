@@ -43,6 +43,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 ## Crée des étincelles à l'endroit de l'impact, projetées à l'opposé du tir (la balle 'rebondit').
 func _spawn_sparks() -> void:
+	Audio.play("ricochet", -8.0, 0.15)
 	var fx := SPARK_SCENE.instantiate() as Node2D
 	fx.position = position
 	fx.rotation = (-direction).angle()
