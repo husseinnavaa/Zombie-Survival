@@ -28,6 +28,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if used or not body.is_in_group("player"):
 		return
+	Audio.play("checkpoint", -4.0, 0.0)
 	_mark_used()
 	activated.emit(self)
 

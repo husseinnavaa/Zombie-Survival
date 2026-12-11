@@ -60,6 +60,7 @@ func _modify_velocity(move_vel: Vector2, d: float, sees: bool, _to_p: Vector2, d
 ## Frappe le sol : crée l'onde de choc et secoue la caméra.
 func _slam() -> void:
 	wave_cooldown = 2.2 if enraged else 3.5
+	Audio.play("slam", 0.0, 0.03)
 	player.add_shake(6.0)
 	if shockwave_scene == null:
 		return

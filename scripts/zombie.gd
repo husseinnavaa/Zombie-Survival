@@ -127,6 +127,7 @@ func _physics_process(delta: float) -> void:
 		State.IDLE:
 			if alert_time > 0.0:
 				state = State.CHASE
+				Audio.play("zombie_growl", -6.0)
 			else:
 				move_vel = _wander(delta)
 		# CHASE : court vers le joueur ; passe en ATTACK à portée d'attaque, retourne en IDLE quand l'alerte
@@ -155,6 +156,7 @@ func _physics_process(delta: float) -> void:
 				face = to_p.normalized()
 				if attack_timer.is_stopped():
 					attack_timer.start()
+					Audio.play("zombie_attack", -4.0)
 					player.take_damage(damage)
 
 	# Les zombies spéciaux (cracheur, boss) peuvent modifier leur déplacement ici
@@ -242,6 +244,7 @@ func take_damage(amount: float, dir: Vector2 = Vector2.ZERO) -> void:
 		state = State.CHASE
 	# Flash blanc pendant 0,12 s
 	visual.modulate = Color(2, 2, 2)
+	Audio.play("hit", -4.0)
 	create_tween().tween_property(visual, "modulate", Color.WHITE, 0.12)
 	_spawn(blood_hit_scene, global_position, dir)
 	_spawn(blood_stain_scene, global_position + Vector2(randf_range(-8, 8), randf_range(-8, 8)), Vector2.RIGHT.rotated(randf() * TAU))
@@ -261,6 +264,7 @@ func die() -> void:
 	dead_visual.show()
 	z_index = -5   # le cadavre passe sous les vivants
 	_spawn(BLOOD_BURST_SCENE, global_position, Vector2.RIGHT)
+	Audio.play("zombie_death", -3.0)
 	_spawn(blood_stain_scene, global_position, Vector2.RIGHT.rotated(randf() * TAU))
 	died.emit(self)
 

@@ -294,6 +294,7 @@ func _shoot() -> void:
 	b.position = muzzle.global_position
 	get_parent().add_child(b)
 	_spawn_fx(muzzle_flash_scene, muzzle.global_position, d)
+	Audio.play("shot", -4.0)
 	add_shake(1.5)
 	# Le tir fait du bruit : les zombies à moins de 350 pixels sont alertés
 	get_tree().call_group("zombies", "hear_noise", global_position, 350.0)
@@ -307,6 +308,7 @@ func melee() -> void:
 	if not alive or not melee_timer.is_stopped():
 		return
 	melee_timer.start()
+	Audio.play("melee", -2.0)
 	get_tree().call_group("zombies", "hear_noise", global_position, 120.0)
 	swing_fx.visible = true
 	# Chaque zombie dans la zone de coup reçoit 35 dégâts et est repoussé dans la direction de visée
@@ -324,6 +326,7 @@ func start_reload() -> void:
 	if not reload_timer.is_stopped() or mag >= mag_size or reserve <= 0:
 		return
 	reload_timer.start()
+	Audio.play("reload", -3.0, 0.0)
 	ammo_changed.emit(mag, reserve, true)
 
 
@@ -347,10 +350,12 @@ func take_damage(amount: float, _dir: Vector2 = Vector2.ZERO) -> void:
 	visual.modulate = Color(1.7, 0.6, 0.6)
 	create_tween().tween_property(visual, "modulate", Color.WHITE, 0.25)
 	hurt.emit()
+	Audio.play("hurt", -2.0)
 	# Mort : on bloque les actions (alive = false) et on prévient main.gd avec le signal 'died'
 	if hp <= 0.0:
 		hp = 0.0
 		alive = false
+		Audio.play("player_death")
 		health_changed.emit(hp, max_hp)
 		died.emit()
 		return
@@ -374,6 +379,7 @@ func add_shake(amount: float) -> void:
 func heal(amount: float) -> void:
 	hp = minf(max_hp, hp + amount)
 	health_changed.emit(hp, max_hp)
+	Audio.play("pickup", -2.0, 0.0)
 	message.emit("Trousse de soins : +%d PV" % int(amount))
 
 
@@ -381,6 +387,7 @@ func heal(amount: float) -> void:
 func add_ammo(count: int) -> void:
 	reserve += count
 	ammo_changed.emit(mag, reserve, not reload_timer.is_stopped())
+	Audio.play("pickup", -2.0, 0.0)
 	message.emit("+%d munitions" % count)
 
 
@@ -388,6 +395,7 @@ func add_ammo(count: int) -> void:
 func give_key() -> void:
 	has_key = true
 	key_changed.emit(true)
+	Audio.play("pickup", 0.0, 0.0)
 	message.emit("Clé trouvée !")
 
 

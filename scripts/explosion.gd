@@ -17,6 +17,7 @@ extends Node2D
 ## particules) avant de se supprimer.
 func _ready() -> void:
 	# La lumière du flash s'éteint en 0,4 s
+	Audio.play("explosion", 0.0, 0.05)
 	create_tween().tween_property(flash, "energy", 0.0, 0.4)
 	# Les zombies dans le rayon reçoivent les dégâts complets et sont repoussés
 	for z in get_tree().get_nodes_in_group("zombies"):
