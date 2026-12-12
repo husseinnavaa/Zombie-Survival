@@ -72,6 +72,8 @@ func _ready() -> void:
 	var index: int = Game.LEVELS.find(scene_file_path)
 	if index >= 0:
 		Game.current_level = index
+	# Un thème musical par niveau (le boss a le sien, voir _process)
+	Game.play_music("level%d" % (Game.current_level + 1))
 	Input.set_default_cursor_shape(Input.CURSOR_CROSS)
 	# La caméra ne dépasse pas les bords du niveau
 	player.set_camera_limits(grid_size * TILE)
@@ -143,6 +145,7 @@ func _process(delta: float) -> void:
 		boss_intro_done = true
 		hud.show_boss("LE BOUCHER", boss.hp, boss.max_hp)
 		hud.toast("Le Boucher vous a repéré !")
+		Game.play_music("boss")
 		player.add_shake(5.0)
 
 
@@ -253,6 +256,7 @@ func _on_boss_died(_z: Zombie) -> void:
 	boss_alive = false
 	hud.hide_boss()
 	hud.toast("Le Boucher est mort ! La sortie est ouverte.")
+	Game.play_music("level3")
 	refresh_objective()
 	player.add_shake(6.0)
 	for ex in get_tree().get_nodes_in_group("exit"):
