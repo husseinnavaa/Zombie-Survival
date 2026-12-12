@@ -13,6 +13,7 @@ extends Control
 func _ready() -> void:
 	# Le niveau met le curseur en croix : dans le menu on remet la flèche normale
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	Game.play_music("menu")
 	get_tree().paused = false
 	credits_panel.hide()
 	continue_button.disabled = not Game.has_save()

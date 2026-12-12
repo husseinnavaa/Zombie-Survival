@@ -21,6 +21,10 @@ const MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 const SAVE_PATH := "user://save.json"
 ## Fichier des options.
 const OPTIONS_PATH := "user://options.cfg"
+## Dossier des musiques (fichiers .ogg qui bouclent).
+const MUSIC_DIR := "res://assets/music/"
+## Volume de la musique par rapport aux effets sonores, en décibels (négatif = plus faible).
+const MUSIC_DB := -8.0
 ## Scène du fondu au noir.
 const FADE_SCENE := preload("res://scenes/ui/fade.tscn")
 
@@ -43,6 +47,11 @@ var fullscreen := false
 var fade: Fade
 var changing := false
 
+# Musique de fond : un seul lecteur, qui survit aux changements de scène
+var music_player: AudioStreamPlayer
+var music_name := ""
+var music_tween: Tween
+
 
 ## Au démarrage : crée le fondu, charge les options et les applique.
 func _ready() -> void:
@@ -50,8 +59,38 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	fade = FADE_SCENE.instantiate() as Fade
 	add_child(fade)
+	music_player = AudioStreamPlayer.new()
+	music_player.volume_db = MUSIC_DB
+	add_child(music_player)
 	_load_options()
 	_apply_options()
+
+
+# ---------- musique ----------
+
+## Joue la musique 'track' (nom du fichier .ogg sans l'extension) en boucle. Si c'est déjà celle qui
+## joue, rien ne change ; sinon l'ancienne s'éteint en fondu puis la nouvelle démarre.
+func play_music(track: String) -> void:
+	if track == music_name and music_player.playing:
+		return
+	var stream := load(MUSIC_DIR + track + ".ogg") as AudioStreamOggVorbis
+	if stream == null:
+		return
+	stream.loop = true
+	music_name = track
+	if music_tween != null:
+		music_tween.kill()
+	music_tween = create_tween()
+	if music_player.playing:
+		music_tween.tween_property(music_player, "volume_db", -40.0, 0.6)
+	music_tween.tween_callback(_start_music.bind(stream))
+
+
+## Lance la musique choisie au volume normal (appelé à la fin du fondu).
+func _start_music(stream: AudioStream) -> void:
+	music_player.stream = stream
+	music_player.volume_db = MUSIC_DB
+	music_player.play()
 
 
 # ---------- progression dans la campagne ----------
