@@ -1,48 +1,53 @@
-# Outbreak: Sector 2D — Partie 1
+# Outbreak: Sector 2D
 
-Jeu d'action/survie **top-down 2D** fait avec **Godot 4.3+** (renderer Compatibilité).
-Le jeu est construit avec des **scènes et des nodes** : tout est visible et modifiable dans l'éditeur.
+Jeu d'action et de survie **top-down 2D** contre des zombies, réalisé avec **Godot 4.7** (GDScript).
+Trois niveaux, un boss final, des menus, des effets visuels, des effets sonores et de la musique.
 
-## Ouvrir
-Godot → *Importer* → `project.godot` → F5. (Au premier lancement, Godot importe les images : patiente un instant.)
+## Jouer (Windows)
+
+1. Ouvrir la page **Releases** du dépôt et télécharger `OutbreakSector2D-windows.zip` dans le Release le plus récent (`partie-2`).
+2. Décompresser le fichier zip.
+3. Double-cliquer sur `OutbreakSector2D.exe`.
+
+Aucune installation n'est nécessaire. Si Windows affiche « Windows a protégé votre ordinateur » (SmartScreen), cliquer sur **Informations complémentaires**, puis sur **Exécuter quand même** : le jeu n'est simplement pas signé numériquement.
 
 ## Contrôles
-W A S D / flèches : bouger · Souris : viser · Clic gauche : tirer · Clic droit : corps à corps ·
-Maj : courir · Ctrl ou C : s'accroupir · E : interagir · R : recharger · F : lampe · Échap : pause.
-(Les touches sont dans *Projet → Paramètres du projet → Map des entrées*.)
 
-## Arborescence
-```
-assets/            images (sol, mur, lumières)
-scripts/           un script par scène (player, zombie, crate, door, barrel, level, hud...)
-scenes/
-  main.tscn        Main (Node) = Level1 + HUD
-  levels/level1.tscn   le niveau : Floor, Walls, Props, Zombies, Player
-  player/          player.tscn, bullet.tscn
-  enemies/         zombie.tscn, zombie_runner.tscn (scène héritée)
-  props/           wall, crate, barrel, door, checkpoint, exit
-  effects/         explosion, blood_hit, muzzle_flash, blood_stain
-  ui/hud.tscn      barres, textes, menus pause / mort / victoire
-```
+| Action | Touche |
+|---|---|
+| Déplacement | W A S D ou flèches |
+| Viser | Souris |
+| Tirer | Clic gauche (corps à corps si plus aucune munition) |
+| Corps à corps | Clic droit |
+| Courir | Maj (consomme l'endurance) |
+| S'accroupir | Ctrl ou C (les zombies te repèrent de moins loin) |
+| Interagir | E (caisses, portes) |
+| Recharger | R |
+| Lampe torche | F |
+| Pause | Échap |
 
-## Idées de Godot utilisées
-- **Scènes instanciées** (un mur = une scène placée 300 fois), **scène héritée** (le coureur hérite du marcheur).
-- **Signaux** : le joueur émet `health_changed`, `ammo_changed`, `died`... ; `game.gd` les relie au HUD.
-- **Groupes** : `zombies`, `wall`, `barrels`, `interactable`, `stateful`... (`call_group`, `get_nodes_in_group`).
-- **Nodes** pour la physique et les effets : CollisionShape2D, Area2D, RayCast2D (vue des zombies),
-  Timer, PointLight2D + LightOccluder2D, CPUParticles2D, Camera2D, Control/Container/ProgressBar/Button.
-- **Input Map** (actions) au lieu de touches écrites dans le code.
+## Le jeu
 
-## Pour modifier le niveau
-Ouvre `scenes/levels/level1.tscn` : déplace un zombie, ajoute une caisse (glisse `props/crate.tscn`),
-coche `Has Key` sur une caisse pour y mettre la clé. Pour un nouveau niveau : duplique `level1.tscn`.
-Astuce : pendant l'édition, cache `CanvasModulate` (l'œil) pour voir le niveau en clair.
+- **Niveau 1 : La Banlieue.** Trouver la clé dans une caisse, ouvrir la porte, atteindre la sortie.
+- **Niveau 2.** Nouvelle carte, plus de zombies et le **Zombie Cracheur**, qui crache de l'acide ralentissant le joueur.
+- **Niveau 3 : Le Métro.** Traverser la station, trouver la clé, ouvrir la porte de l'arène et vaincre **Le Boucher**. La sortie reste verrouillée tant que le boss n'est pas mort.
+- **Zombies :** Marcheur, Coureur, Cracheur et le boss (machine à états IDLE / CHASE / ATTACK / DEAD).
+- **Ambiance :** vue limitée (lampe torche, ombres dynamiques), particules (sang, étincelles, braises, fumée, poussière), effets sonores et une musique par niveau, avec un thème spécial pour le boss.
+- **Progression :** points de sauvegarde, sauvegarde de la partie (Charger partie), menu principal, pause, game over et options (volume, plein écran).
 
-## Équipe
-- Adam Belasfar
-- El Houssein Navaa
-- Wael Feki
+## Lancer le projet depuis Godot
 
-## État du projet
-La partie 1 est terminée : un niveau jouable de bout en bout (joueur, zombies marcheurs et coureurs, caisses, clé, porte, barils explosifs, points de sauvegarde, sortie, HUD et menus).
-La partie 2 ajoutera les niveaux 2 et 3, les menus complets, les effets visuels et un boss.
+1. Installer **Godot 4.7** (version standard, pas .NET).
+2. Cloner le dépôt, puis dans Godot : *Importer* et choisir `project.godot`.
+3. Appuyer sur **F5** (le renderer « Compatibilité » est utilisé).
+
+## Structure du dépôt
+
+- `scenes/` : niveaux (`levels/`), ennemis (`enemies/`), joueur (`player/`), objets (`props/`), effets (`effects/`) et interface (`ui/`).
+- `scripts/` : le code GDScript, commenté ; `game.gd` (singleton : niveaux, sauvegarde, options, musique), `main.gd` (logique d'un niveau), `player.gd`, `zombie.gd`, `spitter.gd`, `boucher.gd`, `audio.gd`, `hud.gd`...
+- `assets/` : textures, effets sonores (`sfx/`) et musiques (`music/`).
+- `docs/GDD.md` : le document de conception du jeu.
+
+## Équipe et méthode de travail
+
+Projet de cours réalisé par une équipe de trois personnes. Le travail est organisé avec un tableau Kanban (issues et projet GitHub). Chaque tâche est faite sur sa **branche**, intégrée par une **pull request** relue par un autre membre de l'équipe, puis fusionnée **sans squash** pour garder tous les commits. Les Releases contiennent seulement l'exécutable du jeu.
