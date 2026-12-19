@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/particles_once.gd" id="1_particles_"]
 
@@ -9,21 +9,30 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3"]
 light_mode = 1
 
-[node name="BloodBurst" type="CPUParticles2D"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g1"]
+particle_flag_disable_z = true
+direction = Vector3(1, 0, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 170.0
+damping_min = 60.0
+damping_max = 120.0
+scale_min = 2.5
+scale_max = 4.5
+color = Color(0.540, 0.050, 0.070, 1.000)
+color_ramp = SubResource("GradientTexture1D_2")
+
+[node name="BloodBurst" type="GPUParticles2D"]
 emitting = false
 amount = 26
 lifetime = 0.6
 one_shot = true
 explosiveness = 1.0
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 40.0
-initial_velocity_max = 170.0
-damping_min = 60.0
-damping_max = 120.0
-scale_amount_min = 2.5
-scale_amount_max = 4.5
-color = Color(0.540, 0.050, 0.070, 1.000)
-color_ramp = SubResource("Gradient_2")
 material = SubResource("CanvasItemMaterial_3")
 script = ExtResource("1_particles_")
+process_material = SubResource("ParticleProcessMaterial_g1")
+visibility_rect = Rect2(-140, -140, 280, 280)
