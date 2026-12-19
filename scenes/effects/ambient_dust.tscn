@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ambient_dust.gd" id="1_ambientdust"]
 
@@ -9,22 +9,30 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2"]
 light_mode = 1
 
-[node name="AmbientDust" type="CPUParticles2D"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1"]
+gradient = SubResource("Gradient_1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g1"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(520, 320, 1)
+direction = Vector3(1, 0, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+scale_min = 1.0
+scale_max = 2.2
+color = Color(0.850, 0.850, 0.800, 0.300)
+color_ramp = SubResource("GradientTexture1D_1")
+
+[node name="AmbientDust" type="GPUParticles2D"]
 z_index = 5
 material = SubResource("CanvasItemMaterial_2")
 amount = 45
 lifetime = 6.0
 preprocess = 6.0
 local_coords = false
-emission_shape = 3
-emission_rect_extents = Vector2(520, 320)
-direction = Vector2(1, 0)
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 3.0
-initial_velocity_max = 10.0
-scale_amount_min = 1.0
-scale_amount_max = 2.2
-color = Color(0.850, 0.850, 0.800, 0.300)
-color_ramp = SubResource("Gradient_1")
 script = ExtResource("1_ambientdust")
+process_material = SubResource("ParticleProcessMaterial_g1")
+visibility_rect = Rect2(-620, -420, 1240, 840)

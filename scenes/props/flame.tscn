@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/light_radial.png" id="1_lightradial"]
 [ext_resource type="Script" path="res://scripts/flicker_light.gd" id="2_flickerlight"]
@@ -14,6 +14,45 @@ colors = PackedColorArray(1, 0.92, 0.35, 1, 1, 0.38, 0.1, 0.8, 0.5, 0.1, 0.05, 0
 offsets = PackedFloat32Array(0, 0.3, 1)
 colors = PackedColorArray(0.35, 0.35, 0.35, 0, 0.35, 0.35, 0.35, 0.35, 0.2, 0.2, 0.2, 0)
 
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g1"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 22.0
+gravity = Vector3(0, -40, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_min = 2.5
+scale_max = 4.5
+color_ramp = SubResource("GradientTexture1D_2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g2"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 45.0
+gravity = Vector3(0, -10, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 24.0
+scale_min = 1.2
+scale_max = 2.2
+color_ramp = SubResource("GradientTexture1D_2")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5"]
+gradient = SubResource("Gradient_5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g3"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 25.0
+gravity = Vector3(0, -14, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 14.0
+scale_min = 5.0
+scale_max = 8.0
+color_ramp = SubResource("GradientTexture1D_5")
+
 [node name="Flame" type="Node2D"]
 
 [node name="Base" type="Polygon2D" parent="."]
@@ -25,18 +64,12 @@ material = SubResource("CanvasItemMaterial_1")
 color = Color(0.950, 0.400, 0.100, 1.000)
 polygon = PackedVector2Array(-5, -3, -3, -5, 3, -5, 5, -3, 5, 3, 3, 5, -3, 5, -5, 3)
 
-[node name="Fire" type="CPUParticles2D" parent="."]
+[node name="Fire" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_1")
 amount = 22
 lifetime = 0.8
-direction = Vector2(0, -1)
-spread = 22.0
-gravity = Vector2(0, -40)
-initial_velocity_min = 15.0
-initial_velocity_max = 35.0
-scale_amount_min = 2.5
-scale_amount_max = 4.5
-color_ramp = SubResource("Gradient_2")
+process_material = SubResource("ParticleProcessMaterial_g1")
+visibility_rect = Rect2(-80, -80, 160, 160)
 
 [node name="Light" type="PointLight2D" parent="."]
 color = Color(1.000, 0.550, 0.200, 1.000)
@@ -48,27 +81,15 @@ script = ExtResource("2_flickerlight")
 flicker = 0.35
 flicker_speed = 11.0
 
-[node name="Cinders" type="CPUParticles2D" parent="."]
+[node name="Cinders" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_1")
 amount = 8
 lifetime = 2.2
-direction = Vector2(0, -1)
-spread = 45.0
-gravity = Vector2(0, -10)
-initial_velocity_min = 8.0
-initial_velocity_max = 24.0
-scale_amount_min = 1.2
-scale_amount_max = 2.2
-color_ramp = SubResource("Gradient_2")
+process_material = SubResource("ParticleProcessMaterial_g2")
+visibility_rect = Rect2(-120, -120, 240, 240)
 
-[node name="Smoke" type="CPUParticles2D" parent="."]
+[node name="Smoke" type="GPUParticles2D" parent="."]
 amount = 7
 lifetime = 2.6
-direction = Vector2(0, -1)
-spread = 25.0
-gravity = Vector2(0, -14)
-initial_velocity_min = 6.0
-initial_velocity_max = 14.0
-scale_amount_min = 5.0
-scale_amount_max = 8.0
-color_ramp = SubResource("Gradient_5")
+process_material = SubResource("ParticleProcessMaterial_g3")
+visibility_rect = Rect2(-120, -120, 240, 240)
