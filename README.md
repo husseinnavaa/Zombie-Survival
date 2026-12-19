@@ -47,6 +47,7 @@ Aucune installation n'est nécessaire. Si Windows affiche « Windows a protégé
 - `scripts/` : le code GDScript, commenté ; `game.gd` (singleton : niveaux, sauvegarde, options, musique), `main.gd` (logique d'un niveau), `player.gd`, `zombie.gd`, `spitter.gd`, `boucher.gd`, `audio.gd`, `hud.gd`...
 - `assets/` : textures, effets sonores (`sfx/`) et musiques (`music/`).
 - `docs/GDD.md` : le document de conception du jeu.
+- `CREDITS.md` : crédits, origine et licence de tous les assets (images, sons, musiques) et outils.
 
 ## Équipe et méthode de travail
 
